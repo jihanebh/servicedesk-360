@@ -1,76 +1,159 @@
 # ServiceDesk 360
 
-A customer-support ticket management application built with Laravel 12, React, Inertia.js and MySQL.
+**IT Support & Ticket Management Platform**
 
-## Included features
+ServiceDesk 360 is a web-based helpdesk application designed to help companies manage customer support requests, organize tickets, and improve communication between customers and support teams.
 
-- Three roles: Administrator, Support Agent and Customer
-- Ticket creation, assignment, status and priority management
-- Public replies and staff-only internal notes
-- File attachments with access checks (internal-note files are not available to customers)
-- In-app and email notifications (local email defaults to Laravel's log mailer)
-- Admin dashboard and PDF report export
-- Search, filtering and pagination
-- Responsive interface
+## Overview
+
+The application provides a centralized platform where customers can submit support tickets, support agents can manage and respond to requests, and administrators can monitor support activities.
+
+## Tech Stack
+
+| Category | Technologies |
+|---|---|
+| Backend | PHP 8.2+, Laravel 12 |
+| Frontend | React, Inertia.js, JavaScript |
+| Database | MySQL |
+| Styling | Tailwind CSS |
+| Build Tool | Vite |
+| Dependencies | Composer, npm |
+
+## Key Features
+
+- **Role-based access:** Administrator, Support Agent, and Customer.
+- **Ticket management:** Create, assign, update, and track support tickets.
+- **Priority management:** Low, Medium, High, and Urgent.
+- **Status tracking:** New, Open, In Progress, Resolved, and Closed.
+- **Comments and internal notes:** Separate public replies from staff-only communication.
+- **File attachments:** Upload and download files with authorization checks.
+- **Notifications:** In-app notifications and email notification support.
+- **Dashboard:** Overview of support activity.
+- **Reports:** Generate and export PDF reports.
+- **Search and filtering:** Find tickets using available filters and pagination.
+- **Responsive interface:** Designed to work across different screen sizes.
+
+## User Roles
+
+| Role | Main Responsibilities |
+|---|---|
+| Administrator | Manage and monitor the support platform |
+| Support Agent | Handle assigned tickets and communicate with customers |
+| Customer | Create tickets and follow up on requests |
+
+## Project Structure
+
+```text
+servicedesk-360/
+├── app/
+│   ├── Http/Controllers/
+│   ├── Http/Middleware/
+│   ├── Models/
+│   ├── Notifications/
+│   └── Services/
+├── bootstrap/
+├── config/
+├── database/
+│   ├── migrations/
+│   └── seeders/
+├── public/
+├── resources/
+│   ├── css/
+│   ├── js/
+│   │   ├── Layouts/
+│   │   └── Pages/
+│   └── views/
+├── routes/
+├── storage/
+├── tests/
+├── .env.example
+├── artisan
+├── composer.json
+├── package.json
+└── README.md
+```
 
 ## Requirements
 
 - PHP 8.2 or newer
 - Composer 2
 - Node.js 20 or newer and npm
-- MySQL 8 or a compatible MariaDB version
-- PHP extensions: ctype, curl, fileinfo, mbstring, openssl, pdo_mysql, tokenizer, xml, zip
+- MySQL 8 or compatible MariaDB
+- Required PHP extensions: `ctype`, `curl`, `fileinfo`, `mbstring`, `openssl`, `pdo_mysql`, `tokenizer`, `xml`, and `zip`
 
-For XAMPP, enable the required extensions in `C:\\xampp\\php\\php.ini`. At minimum, make sure `extension=zip`, `extension=mbstring` and `extension=pdo_mysql` are enabled, then restart the terminal.
+## Installation and Setup
 
-## Windows / XAMPP setup
+### 1. Clone the repository
 
-1. Start MySQL in XAMPP and create a database named `servicedesk360` in phpMyAdmin.
-2. Open this project folder in VS Code.
-3. Install PHP dependencies:
+```bash
+git clone https://github.com/jihanebh/servicedesk-360.git
+cd servicedesk-360
+```
 
-   ```powershell
-   composer install
-   ```
+### 2. Install backend dependencies
 
-4. Create the environment file and application key:
+```bash
+composer install
+```
 
-   ```powershell
-   Copy-Item .env.example .env
-   php artisan key:generate
-   ```
+### 3. Configure the environment
 
-5. Open `.env` and confirm the database settings. The default XAMPP settings are usually `DB_USERNAME=root` and an empty `DB_PASSWORD`.
-6. Install frontend dependencies and build the assets:
+For Windows PowerShell:
 
-   ```powershell
-   npm install
-   npm run build
-   ```
+```powershell
+Copy-Item .env.example .env
+php artisan key:generate
+```
 
-7. Create database tables and demo accounts:
+Update the database settings in `.env` if necessary.
 
-   ```powershell
-   php artisan migrate --seed
-   ```
+Default local XAMPP configuration:
 
-8. Start Laravel:
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=servicedesk360
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-   ```powershell
-   php artisan serve
-   ```
+Create a MySQL database named `servicedesk360` before running migrations.
 
-9. In a second terminal, run the frontend development server:
+### 4. Install frontend dependencies
 
-   ```powershell
-   npm run dev
-   ```
+```bash
+npm install
+npm run build
+```
 
-10. Open http://127.0.0.1:8000 in your browser.
+### 5. Run database migrations and seeders
 
-## Demo accounts
+```bash
+php artisan migrate --seed
+```
 
-All demo accounts use the password `password`.
+### 6. Start the application
+
+In the first terminal:
+
+```bash
+php artisan serve
+```
+
+In a second terminal:
+
+```bash
+npm run dev
+```
+
+Open the application at:
+
+`http://127.0.0.1:8000`
+
+## Demo Accounts
+
+The database seeder provides three local demo accounts:
 
 | Role | Email |
 |---|---|
@@ -78,19 +161,33 @@ All demo accounts use the password `password`.
 | Support Agent | agent@servicedesk.test |
 | Customer | customer@servicedesk.test |
 
-These are local demo credentials only. Change them before any public deployment.
+**Demo password:** `password`
 
-## Email configuration
+These credentials are intended for local testing only. Never use them in a production environment.
 
-The default `MAIL_MAILER=log` writes email content to `storage/logs/laravel.log`. This lets you test notification flows without configuring an SMTP account. Configure SMTP in `.env` only when you are ready to send real email. Never commit real credentials.
+## Security and Data Privacy
 
-## Attachments and privacy
+- Environment-specific credentials are stored in `.env`.
+- Real environment files must never be committed to Git.
+- File downloads are handled through authorization checks.
+- Attachments associated with staff-only internal notes are not accessible to customers.
+- Use fictional demo data when testing or demonstrating the application.
+- Configure secure credentials and production settings before deployment.
 
-Uploaded files are stored on Laravel's private local disk. Downloads pass through an authorization-checked controller. Attachments belonging to staff-only internal notes are blocked for customers.
+## Email Configuration
 
-## Important
+The default configuration uses Laravel's `log` mailer. Email notification content is written to the Laravel log file instead of being sent through a real email server.
 
-- This is a development/portfolio project. Run the setup steps and test the three roles locally before publishing it.
-- Use fictional demo data only. Do not add confidential employer, customer or internship information.
-- Do not commit `.env`, `vendor/` or `node_modules/`.
-- The source archive does not include installed dependencies; Composer and npm install them on your computer.
+SMTP settings can be configured in `.env` when real email delivery is required.
+
+## Project Status
+
+This is a development and portfolio project. The application has been tested locally, but a complete production deployment and production-level validation have not been performed.
+
+## Author
+
+**Jihane Bahadda**  
+Junior Full Stack Developer
+
+- GitHub: [@jihanebh](https://github.com/jihanebh)
+- Project Repository: [ServiceDesk 360](https://github.com/jihanebh/servicedesk-360)
