@@ -1,0 +1,17 @@
+/.phpunit.cache
+/.phpunit.result.cache
+/.idea
+/.vscode
+/.fleet
+/node_modules
+/public/build
+/public/hot
+/public/storage
+/storage/*.key
+/vendor
+.env
+.env.backup
+.env.production
+.phpunit.result.cache
+.DS_Store
+Thumbs.db
